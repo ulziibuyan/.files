@@ -1,4 +1,8 @@
 ;;; -*- lexical-binding: t -*-
+
+(add-to-list 'package-archives
+             '("melpa-stable" . "https://stable.melpa.org/packages/"))
+
 (require 'use-package)
 
 (use-package gptel
@@ -32,3 +36,11 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  )
+
+;; Keep auto-save files in user-emacs-directory/auto-save
+(defvar auto-save-directory
+  (expand-file-name "auto-save/" user-emacs-directory)
+  "Directory for Emacs auto-save files.")
+(make-directory auto-save-directory t)
+(setq auto-save-file-name-transforms
+      `((".*" ,auto-save-directory t)))
