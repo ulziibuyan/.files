@@ -1,0 +1,42 @@
+
+(defwidget system []
+  (box :halign 'end'
+  'system'))
+
+(defwidget programs []
+  (box :halign 'fill'
+  'programs'))
+
+(defwidget hardware []
+  (box :halign 'start'
+  'hardware'))
+
+(defwindow ebar
+  :focusable 'ondemand'
+  :geometry
+  (geometry
+    :anchor "bottom center"
+    :width "90%")
+ (box
+  (hardware) (programs) (system)))
+
+;; preferred implementation:
+;;
+;; (defwidget status [?label value ?action]
+;;  (eventbox :onclick `${action}`
+;;    (box :space-evenly 'false'
+;;      (label :visible {landscape}
+;;       :text ' ${label} ' );; unindent: 'false')
+;;      ' ${value} ')))
+;;
+;; (defvar list
+;;  '[{"label":    "energy", "poll":    "energy", "onclick" : ""},
+;;    {"label":   "thermal", "poll":   "thermal", "onclick" : ""},
+;;    {"label":   "cpufreq", "poll":   "cpufreq", "onclick" : ""},
+;;    {"label":    "signal", "poll":   "cpufreq", "onclick" : ""},
+;;    {"label": "amplitute", "poll": "amplitude", "onclick" : ""}]')
+;;
+;; (defwidget status-bar [] 
+;;   (box :halign 'start' :space-evenly 'false'
+;;     (for entry in list
+;;       (status :label {entry.label}:value {entry.poll} ))))
