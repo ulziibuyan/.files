@@ -3,9 +3,14 @@
   (box :halign 'end'
   'system'))
 
+(defvar command "")
+(defwidget run []
+ (input :halign 'start' :value command
+   :onaccept "{} & ${EWW_CMD} update command="))
+
 (defwidget programs []
   (box :halign 'fill'
-  'programs'))
+  (run)))
 
 (defwidget hardware []
   (box :halign 'start'
