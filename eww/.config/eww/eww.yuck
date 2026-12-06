@@ -16,12 +16,16 @@
   (box :halign 'start'
   'hardware'))
 
+(defpoll time-energy
+  :interval "60s"
+ `printf '%(%H:%M)T + '; ${EWW_CONFIG_DIR}/script/time-energy`)
+
 (defwindow ebar-mini
   :geometry
   (geometry
     :anchor 'top right'
     :width '50%')
- 'example')
+ time-energy)
 
 (defwindow ebar
   :focusable 'ondemand'
