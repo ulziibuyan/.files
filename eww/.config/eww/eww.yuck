@@ -16,6 +16,13 @@
   (box :halign 'start'
   'hardware'))
 
+(defwindow ebar-mini
+  :geometry
+  (geometry
+    :anchor 'top right'
+    :width '50%')
+ 'example')
+
 (defwindow ebar
   :focusable 'ondemand'
   :geometry
