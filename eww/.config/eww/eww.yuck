@@ -18,7 +18,7 @@
 
 (defpoll time-energy
   :interval "60s"
- "${EWW_CONFIG_DIR}/script/time-energy")
+ "~/.config/eww/script/time-energy")
 
 (defwindow ebar-mini
   :geometry
