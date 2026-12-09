@@ -9,7 +9,8 @@
 --
 hl.on("hyprland.start", function()
 	  -- hl.exec_cmd("swaybg -i ~/.config/hypr/background-image -m tile")
-  hl.exec_cmd("elogind-inhibit --what='handle-power-key' --who='Hyprland' --why='Re-bind Button' sleep infinity")
+	  hl.exec_cmd("elogind-inhibit --what='handle-power-key' --who='Hyprland' --why='Re-bind Button' sleep infinity")
+	  hl.exec_cmd("eww open --screen 0 ebar-mini")
 end)
 
 -- Set programs that you use
