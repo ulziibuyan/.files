@@ -7,14 +7,18 @@
  (gnu home services fontutils)
  (gnu home services shells)
  (gnu home services sound)
+
  (gnu services)
+
  (gnu packages admin)
  (gnu packages librewolf)
  (gnu packages pulseaudio)
  (gnu packages emacs)
  (gnu packages fonts)
  (gnu packages terminals)
+ (gnu packages window-management)
 
+ (gnu packages xdisorg)
  (guix gexp)
 
  (nongnu packages fonts)) 
@@ -25,18 +29,20 @@
    (list
     librewolf
     emacs-pgtk
+    swaybg
+    eww
 
-    font-inter
+    font-fira-code
 
- font-apple-symbols
+ ;font-apple-symbols
  ;font-apple-sf-symbols
- font-apple-sf-pro
- font-apple-sf-mono
- font-apple-sf-compact
- font-apple-sf-arabic
- font-apple-new-york
- font-apple-color-emoji
-    
+ ;font-apple-sf-pro
+ ;font-apple-sf-mono
+ ;font-apple-sf-compact
+ ;font-apple-sf-arabic
+ ;font-apple-new-york
+ ;font-apple-color-emoji
+
     pavucontrol
     alacritty
     wvkbd
@@ -56,13 +62,14 @@
      'user-fontconfig-rules
      home-fontconfig-service-type
      (list
-      '(alias (family "sans-serif") (prefer (family "SF Pro")))
-      '(alias (family "monospace") (prefer (family "SF Mono")))
+      '(alias (family "sans-serif") (prefer (family "Forma DJR Text")))
+      '(alias (family "monospace") (prefer (family "Forma DJR Mono")))
       '(alias (family "serif") (prefer (family "New York")))
       '(match (@ (target "font"))
 	(edit (@ (name "antialias") (mode "assign")) (bool "true"))
 	(edit (@ (name "hinting") (mode "assign")) (bool "false"))
-	(edit (@ (name "lcdfilter") (mode "assign")) (const "lcdnone"))))))
-        ;(test (@ (name "family") (compare "eq")) (string "Liberation Serif"))
-         ;(edit (@ (name "embolden") (mode "assign")) (bool "true"))))))
+	(edit (@ (name "lcdfilter") (mode "assign")) (const "lcdnone"))
+        ;(test (@ (name "family") (compare "eq")) (string "Forma DJR Micro"))
+					; (edit (@ (name "embolden") (mode "assign")) (bool "true"))
+	))))
       %base-home-services)))
